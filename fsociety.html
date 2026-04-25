@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F Society</title>
+    <style>
+        body {
+            background: black;
+            color: red;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+        .yellow {
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <div id="console"></div>
+
+    <script>
+        const message = `!!! ВНИМАНИЕ !!!
+ОБНАРУЖЕНО ВТОРЖЕНИЕ В СИСТЕМУ!
+====================================
+IP АДРЕС: 192.168.1.1
+СТАТУС: АКТИВЕН
+====================================
+ДАННЫЕ ПОЛЬЗОВАТЕЛЯ СКОПИРОВАНЫ...
+ОТПРАВКА В F SOCIETY...
+====================================
+УДАЛЕНИЕ СЛЕДОВ... ОШИБКА!
+СИСТЕМНАЯ ЗАЩИТА ВЗЛОМАНА!
+====================================
+МЫ СЛЕДИМ ЗА ТОБОЙ.
+МЫ ВЕЗДЕ.
+МЫ - F SOCIETY.
+====================================`;
+
+        const consoleDiv = document.getElementById('console');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < message.length) {
+                const char = message.charAt(i);
+                const span = document.createElement('span');
+                span.textContent = char;
+
+                if (Math.random() < 0.3) {
+                    span.classList.add('yellow');
+                }
+
+                consoleDiv.appendChild(span);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        setTimeout(typeWriter, 500);
+    </script>
+</body>
+</html>
